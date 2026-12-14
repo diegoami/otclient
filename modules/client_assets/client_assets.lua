@@ -1229,6 +1229,21 @@ local function installFromArchive(config, descriptor, callback)
     local function extractAssetHashIdentifier()
       logInfo(string.format('Extracting asset hash identifier for client %s.', label))
       extractDownloadedArchive(config, path, thingsDestination, 'assets.json.sha256', false)
+      if not installFileExists(thingsDestination .. '/assets.json.sha256') then
+        -- Asset packages older than the assets.json.sha256 convention (for
+        -- example the 13.10 tag) ship assets.json without its hash sidecar.
+        -- Extract the manifest and derive the identifier from its contents,
+        -- the same value installFromManifest stores for newer packages.
+        logInfo(string.format('No assets.json.sha256 in the package for client %s, deriving it from assets.json.', label))
+        extractDownloadedArchive(config, path, thingsDestination, 'assets.json', false)
+        local manifestPath = thingsDestination .. '/assets.json'
+        if installFileExists(manifestPath) then
+          local ok, manifestContents = pcall(readInstallFile, manifestPath)
+          if ok and type(manifestContents) == 'string' and #manifestContents > 0 then
+            writeManifestHashIdentifier(config, descriptor.version, g_crypt.sha256(manifestContents))
+          end
+        end
+      end
       extractSoundAssets()
     end
 
@@ -1455,12 +1470,46 @@ local function resolveFromGitHubReleases(config, version, callback)
   end)
 end
 
+local function resolveFromRepositoryTags(config, version, callback)
+  if not config.repository then
+    return callback(nil)
+  end
+
+  -- Some asset packages are published as bare tags without a matching
+  -- release (for example 13.10.12892 in dudantas/tibia-client). Fall back
+  -- to the repository tag list so those versions can still auto-install.
+  local tagsUrl = string.format('https://api.github.com/repos/%s/tags?per_page=100', config.repository)
+  activeDownload.operationId = httpGetJSON(config, tagsUrl, function(data, err)
+    if not activeDownload then
+      return
+    end
+    activeDownload.operationId = nil
+    if err then
+      return callback(nil, err)
+    end
+
+    local label = versionLabel(version):lower()
+    for _, tagEntry in ipairs(data or {}) do
+      local tag = tostring(tagEntry.name or '')
+      if tag ~= '' and tag:lower():find(label, 1, true) then
+        return callback(descriptorFromRelease(config, version, { tag_name = tag }))
+      end
+    end
+    callback(nil)
+  end)
+end
+
 local function resolveDescriptor(config, version, callback)
   resolveFromCustomManifest(config, version, function(descriptor)
     if descriptor then
       return callback(descriptor)
     end
-    resolveFromGitHubReleases(config, version, callback)
+    resolveFromGitHubReleases(config, version, function(releaseDescriptor, err)
+      if releaseDescriptor then
+        return callback(releaseDescriptor, err)
+      end
+      resolveFromRepositoryTags(config, version, callback)
+    end)
   end)
 end
 
