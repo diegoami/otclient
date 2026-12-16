@@ -118,4 +118,4 @@ If both tracks are wanted, V1 can go first because it is small and independent. 
 - MCP specification: https://modelcontextprotocol.io/specification/2026-07-28
 - The gameplay MCP bot: https://github.com/pumanitro/tibia-ots-mcp-bot
 - Repository search: https://api.github.com/search/repositories?q=tibia+mcp
-- The full research report and notes from 2026-12-16 are in `reports/Better OpenTibia client evaluation.md` and `research_notes/Better OpenTibia client evaluation/`.
+- The full research report and notes from 2026-12-16 are in `docs/research/better-opentibia-client-evaluation.md` and `docs/research/better-opentibia-client-evaluation/`.
