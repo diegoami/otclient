@@ -50,7 +50,7 @@ All of it is bound to Lua in `src/client/luafunctions.cpp`:
 ### What is missing
 
 - A server endpoint. `g_http` binds only client-side operations (`get`, `post`, `download`, `ws`, `wsSend`, `wsClose`; `src/framework/luafunctions.cpp:216-226`), and no HTTP or WebSocket server class exists under `src/`.
-- A bot or agent module: `modules/game_bot` does not exist in this fork.
+- A bot runtime already exists, although an earlier version of this document said otherwise: the mod `mods/game_bot` ("Advanced OTClientV8 Bot", 174 tracked files). It activates on game start, adds a Bot button to the main panel, copies the default bot configs `cavebot_1.3` and `vBot_4.8` into the user's `bot/` folder on first run, and runs bot scripts through an executor that forwards game events (walking, keys, login advice) and manages WebSockets for them. Its executor has not been reviewed as a base for the agent bridge.
 
 ### Review of the one gameplay MCP bot
 
@@ -93,7 +93,7 @@ Agent bridge, in dependency order:
 - A1 Transport. A Lua module that opens a WebSocket to a local bridge process with the existing `g_http.ws` and `g_http.wsSend`, plus a small bridge written with the official Python or TypeScript SDK and speaking stdio to the AI host. A first version needs no C++ change. Verify on which thread socket callbacks run before touching game state from them.
 - A2 State snapshot. One structured, read-only tool: player vitals, position, skills, inventory, containers, spectators with health, recent messages.
 - A3 Acknowledged actions. Tools that wait for the matching client event and report the real outcome, and a `go_to(x, y, z)` tool built on `g_map.findPath` and `autoWalk`.
-- A4 Behaviours as Lua scripts toggled by the AI (healing, looting, hunting routes), with the real-time loops running inside the client.
+- A4 Behaviours as Lua scripts toggled by the AI (healing, looting, hunting routes), with the real-time loops running inside the client. Start from the `mods/game_bot` executor and its default configs rather than a new runtime.
 - Later: a headless or no-render mode for running many agents at once.
 
 If both tracks are wanted, V1 can go first because it is small and independent. A1 is the prerequisite for everything in the agent track.

@@ -18,6 +18,7 @@ Tibia automation uses four hook layers, often combined: (1) Lua modules embedded
 - CandyBot: "designed to fill the 'bot' gap for OTClient. Botting is a big part of OpenTibia"; 37★, last push 2023-03-21 **[STALE]** — [BenDol/otclient-candybot](https://github.com/BenDol/otclient-candybot).
 - Older/smaller Lua bots: [GustavoBlaze/kingdom-bot](https://github.com/GustavoBlaze/kingdom-bot) (6★, 2019 **[STALE]**), [Gozzim/GozzimHUD](https://github.com/Gozzim/GozzimHUD) ("Tibia ZeroBot Scripts", 5★, pushed 2026-10-09).
 - The reader's fork contains no bot module: `modules/` has 79 entries, none named `game_bot` (local: `modules/`).
+  - **Correction, 2026-12-16:** wrong. The bot is the mod `mods/game_bot` ("Advanced OTClientV8 Bot"), which ships the `cavebot_1.3` and `vBot_4.8` default configs; it was missed because only `modules/` was searched.
 
 #### 1b. Proxy / MITM at packet level [OT mainly; historically OFFICIAL]
 - Blackd Proxy: "cavebot gratuito compatible con Tibia hasta la version 11.11. Open source" **[snippet]** — [blackdtools.es/blackdproxy.php](https://blackdtools.es/blackdproxy.php). GitHub repo (Visual Basic, 8★, created 2015, last push 2022-04-01 **[STALE]**): "Blackd Proxy for Tibia up to 10.99 rev5 and Tibia 11.10. Now all configs are available for free, for everybody" — [blackdtools/Blackd-Proxy-CLASSIC/releases](https://github.com/blackdtools/Blackd-Proxy-CLASSIC/releases).
