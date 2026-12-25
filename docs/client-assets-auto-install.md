@@ -33,6 +33,11 @@ The flow supports:
 
 - archive installation from the release/tag source ZIP as the default path
 - manifest-driven installation as a fallback path when the archive cannot be installed
+- release lookup, with a repository **tag list** fallback for packages published
+  as bare tags without a matching release (for example `13.10.12892`)
+- packages that predate the `assets.json.sha256` sidecar (the identifier is
+  derived from the packaged `assets.json` and installed as
+  `data/things/<version>/assets.json.sha256`)
 - manifest hash identifier installation into `data/things/<version>/assets.json.sha256`
 - packaged files list (including large binaries distributed as `.zip`/`.rar`)
 - extraction of `.zip` and `.rar`
