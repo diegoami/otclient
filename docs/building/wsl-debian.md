@@ -12,7 +12,7 @@ Git will be used to download the source code, and CMake will be used to generate
 
 ```bash
 sudo apt update
-sudo apt install git cmake build-essential autoconf libtool ca-certificates curl zip unzip tar pkg-config ninja-build libglew-dev libx11-dev ccache linux-headers-amd64 xorg-dev -y
+sudo apt install git cmake build-essential autoconf autoconf-archive libtool ca-certificates curl zip unzip tar pkg-config ninja-build libglew-dev libx11-dev ccache linux-headers-amd64 xorg-dev -y
 ```
 
 ## 2. Set up vcpkg
